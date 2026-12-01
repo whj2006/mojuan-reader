@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="paper">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2e9">
+  <meta name="description" content="墨卷，中文网络小说阅读器。">
+  <title>墨卷 · 中文阅读器</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/reader.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <button class="logo" id="home" aria-label="墨卷首页"><span class="seal">墨</span><span class="wordmark">墨卷<small>中文阅读器</small></span></button>
+    <form class="url-form" id="url-form">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-link"></use></svg>
+      <input id="url" type="url" aria-label="章节网址" placeholder="粘贴中文小说的章节网址…" required>
+      <button class="accent-button" id="load">打开章节</button>
+    </form>
+    <div class="top-actions">
+      <button id="open-import" class="line-button"><svg class="icon" aria-hidden="true"><use href="#i-import"></use></svg><span>导入</span></button>
+      <button id="open-settings" class="line-button settings-button" aria-label="阅读设置"><span class="type-icon" aria-hidden="true">Aa</span><span>阅读设置</span></button>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="书籍与章节">
+      <div class="side-head"><span class="small-heading"><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg> 正在阅读</span><button class="icon-button mobile-only" id="close-sidebar" aria-label="关闭目录">×</button></div>
+      <div class="book-card" id="book-card" hidden>
+        <div class="cover" id="cover"><span class="cover-title" id="cover-title"></span><span class="cover-seal" aria-hidden="true">墨卷</span></div>
+        <div class="book-info"><h2 id="book-title"></h2><p id="book-meta"></p><button id="save-book" class="save-book" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-bookmark"></use></svg><span>加入书架</span></button></div>
+      </div>
+      <nav class="tabs" aria-label="阅读侧栏">
+        <button id="tab-chapters" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-list"></use></svg> 章节</button>
+        <button id="tab-shelf" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-bookmark"></use></svg> 书架</button>
+      </nav>
+      <div id="side-list" class="side-list"></div>
+      <footer class="side-footer" id="side-footer" hidden>
+        <div><span>本章进度</span><output id="percentage">0%</output></div>
+        <progress id="progress" value="0" max="100" aria-label="本章进度"></progress>
+        <p>阅读进度保存在此设备</p>
+      </footer>
+    </aside>
+    <main class="main">
+      <div class="main-bar">
+        <div class="breadcrumbs"><button class="icon-button mobile-only" id="open-sidebar" aria-label="打开目录"><svg class="icon" aria-hidden="true"><use href="#i-list"></use></svg></button><button id="show-directory">章节目录</button><span aria-hidden="true">›</span><span id="breadcrumb"></span></div>
+        <a id="open-source" class="source" href="https://www.biquge.tw/book/876254/78701117.html" target="_blank" rel="noopener noreferrer" hidden><svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg> 原始网页</a>
+        <a class="source biquge-install" href="/biquge">在原网页直接朗读</a>
+        <button class="source" id="example"><svg class="icon" aria-hidden="true"><use href="#i-link"></use></svg> 打开笔趣阁示例</button>
+      </div>
+      <section id="notice" class="notice" aria-live="polite" hidden>
+        <div id="notice-text"></div>
+        <div id="notice-actions"><button class="line-button" id="notice-import">导入章节</button><a id="notice-link" target="_blank" rel="noopener noreferrer">打开原始网页</a></div>
+      </section>
+      <section class="paper empty-reader" id="empty-reader">
+        <h1>打开一个章节</h1>
+        <p>在上方粘贴章节网址，或点击「导入」添加网页文件或正文。</p>
+        <a class="line-button" href="/biquge">查看网页朗读书签用法</a>
+      </section>
+      <article class="paper" id="paper" aria-labelledby="chapter-title" tabindex="-1" hidden>
+        <header class="chapter-header">
+          <div class="chapter-number" id="chapter-number"></div>
+          <h1 id="chapter-title"></h1>
+          <p id="chapter-meta" class="chapter-meta"></p>
+          <div class="rule" aria-hidden="true"><span></span><i></i><span></span></div>
+        </header>
+        <div class="web-audio" id="web-audio" hidden>
+          <div class="web-audio-controls">
+            <button type="button" class="accent-button" id="web-play">普通话朗读</button>
+            <button type="button" class="line-button" id="web-stop" disabled>停止</button>
+            <select id="web-rate" aria-label="朗读语速" class="line-button">
+          <option value="1">1 倍速</option>
+          <option value="1.25">1.25 倍速</option>
+          <option value="1.5">1.5 倍速</option>
+          <option value="1.75">1.75 倍速</option>
+          <option value="2">2 倍速</option>
+          <option value="2.25">2.25 倍速</option>
+          <option value="2.5">2.5 倍速</option>
+          <option value="2.75">2.75 倍速</option>
+          <option value="3">3 倍速</option>
+            </select>
+            <label><input id="web-auto" type="checkbox"> 自动下一章</label>
+          </div>
+          <p id="web-audio-status" role="status" hidden></p>
+        </div>
+        <div id="chapter-text" class="chapter-text"></div>
+        <footer class="chapter-footer">
+          <button class="line-button" id="previous"><svg class="icon" aria-hidden="true"><use href="#i-left"></use></svg> 上一章</button>
+          <button class="line-button" id="directory"><svg class="icon" aria-hidden="true"><use href="#i-list"></use></svg> 目录</button>
+          <button class="accent-button" id="next">下一章 <svg class="icon" aria-hidden="true"><use href="#i-right"></use></svg></button>
+        </footer>
+      </article>
+    </main>
+  </div>
+  <div class="scrim" id="scrim" hidden></div>
+  <dialog id="import-dialog">
+    <form id="import-form">
+      <div class="dialog-head"><h2>导入章节</h2><button class="icon-button" type="button" data-close aria-label="关闭">×</button></div>
+      <label class="field-label" for="file">选择网页或文本文件</label>
+      <input id="file" type="file" accept=".html,.htm,.txt,text/html,text/plain">
+      <label class="field-label" for="manual-title">章节标题</label>
+      <input id="manual-title" type="text" maxlength="160" placeholder="可留空">
+      <label class="field-label" for="manual-text">或粘贴章节文字</label>
+      <textarea id="manual-text" rows="7" placeholder="在此粘贴中文正文…"></textarea>
+      <p class="form-error" id="import-error" role="alert"></p>
+      <button class="accent-button dialog-submit">开始阅读</button>
+    </form>
+  </dialog>
+  <dialog id="settings-dialog">
+    <div class="dialog-head"><h2>阅读设置</h2><button class="icon-button" type="button" data-close aria-label="关闭">×</button></div>
+    <div class="settings-row"><label for="font-size">字体大小</label><output id="font-output"></output><input id="font-size" type="range" min="16" max="30" step="1"></div>
+    <div class="settings-row"><label for="line-height">行距</label><output id="line-output"></output><input id="line-height" type="range" min="1.5" max="2.8" step=".1"></div>
+    <fieldset><legend>页面主题</legend><div class="themes"><button type="button" data-theme-choice="paper">纸张</button><button type="button" data-theme-choice="light">明亮</button><button type="button" data-theme-choice="dark">夜间</button></div></fieldset>
+  </dialog>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="m10 13.5 4-4M8 16l-1 1a3.5 3.5 0 0 1-5-5l4-4a3.5 3.5 0 0 1 5 0m5 0 1-1a3.5 3.5 0 0 1 5 5l-4 4a3.5 3.5 0 0 1-5 0"/></symbol>
+    <symbol id="i-import" viewBox="0 0 24 24"><path d="M12 16V4m-4 4 4-4 4 4M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5c-3-2-6-2-9-1V19c3-1 6-1 9 1 3-2 6-2 9-1V5.5c-3-1-6-1-9 1Zm0 0V20"/></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4-6 4z"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M13 5h6v6m0-6-9 9m7-1v6H5V7h6"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></symbol>
+  </svg>
+</body>
+</html>

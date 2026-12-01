@@ -1,0 +1,32 @@
+.install { min-height: 100vh; background: var(--canvas); font-size: 16px; }
+.install-header { display: flex; align-items: center; gap: 10px; padding: 14px max(20px, calc((100% - 1040px) / 2)); background: var(--chrome); border-bottom: 1px solid var(--trim); }
+.install-header strong { font: 700 24px/1 var(--serif); letter-spacing: .12em; }
+.install-header a { margin-left: auto; font-size: 14px; color: var(--accent); }
+.install main { max-width: 1080px; padding: 28px 20px 46px; margin: auto; }
+.intro { display: grid; grid-template-columns: minmax(0, 1fr) clamp(135px, 24vw, 235px); align-items: center; gap: 20px; padding: clamp(24px, 5vw, 58px); background: var(--paper); border: 1px solid var(--trim); border-radius: 12px; }
+.eyebrow { color: var(--accent); letter-spacing: .16em; font-weight: 700; font-size: 14px; }
+.intro h1 { font: 700 clamp(38px, 7vw, 78px)/1.2 var(--serif); margin: 10px 0 17px; }
+.lead { max-width: 32ch; color: var(--muted); line-height: 1.8; margin-bottom: 20px; }
+.install-cover { width: 100%; height: auto; border-radius: 7px; box-shadow: 0 8px 26px #241e183a; }
+.example-link { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; font-size: 14px; }
+.platforms { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; margin: 16px 0; }
+.platform,.listening { padding: clamp(17px, 3vw, 30px); background: var(--paper); border: 1px solid var(--trim); border-radius: 10px; }
+.install h2 { font: 700 23px/1.35 var(--serif); margin: 0 0 14px; }
+.platform ol { padding-left: 1.3em; margin-bottom: 0; }
+.platform li + li { margin-top: 6px; }
+.platform code { background: var(--hover); border-radius: 4px; padding: 1px 5px; overflow-wrap: anywhere; }
+#bookmark-code { width: 100%; margin-top: 8px; padding: 8px; resize: vertical; border-color: var(--trim); background: var(--white); font: 13px/1.4 monospace; }
+#copy-status { display: inline-block; font-size: 13px; color: var(--accent); margin-left: 7px; }
+.listening p { margin: 7px 0 0; }
+@media (max-width: 660px) {
+  .install main { padding: 15px 11px 26px; }
+  .intro { grid-template-columns: 1fr 92px; gap: 12px; padding: 23px 15px; }
+  .intro h1 { font-size: clamp(30px, 8.7vw, 49px); }
+  .lead { font-size: 15px; }
+  .platforms { grid-template-columns: 1fr; }
+}
+.bookmark-actions { display:flex; flex-wrap:wrap; gap:8px; }
+.bookmark-actions #drag-bookmark { min-width:85px; cursor:grab; }
+.bookmark-actions #drag-bookmark:active { cursor:grabbing; }
+.bookmark-hint { color:var(--muted); font-size:14px; margin:9px 0 6px; }
+#copy-status:empty { display:none; }

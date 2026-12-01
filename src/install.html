@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="paper">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2e9">
+  <title>墨卷 · 网页阅读与朗读</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/install.css">
+  <script type="module" src="/install.js"></script>
+</head>
+<body class="install">
+  <header class="install-header"><span class="seal">墨</span><strong>墨卷</strong><a href="/">打开网页版</a></header>
+  <main>
+    <section class="intro">
+      <div>
+        <p class="eyebrow">网页朗读工具</p>
+        <h1>在原网页，<br>听小说。</h1>
+        <p class="lead">打开小说、新闻或博客，点击书签即可用普通话朗读正文。也可以先选中文字，只听选中的部分。</p>
+        <div class="bookmark-actions">
+          <a id="drag-bookmark" class="accent-button" draggable="true" href="__BOOKMARKLET__">朗读</a>
+          <button id="copy-bookmark" class="line-button" type="button" disabled>复制书签代码</button>
+        </div>
+        <p class="bookmark-hint">电脑：把红色「朗读」拖到书签栏，再打开想听的网页并点击书签。</p>
+        <span id="copy-status" role="status"></span>
+        <textarea id="bookmark-code" aria-label="朗读书签代码" readonly rows="3" hidden></textarea>
+        <a class="example-link" href="https://www.biquge.tw/book/876254/78701117.html" target="_blank" rel="noopener noreferrer">打开你提供的笔趣阁章节</a>
+      </div>
+      <img src="/cover.webp" width="360" height="540" alt="" class="install-cover">
+    </section>
+    <section class="platforms" aria-label="使用方法">
+      <article class="platform">
+        <h2>电脑 Chrome</h2>
+        <ol>
+          <li>如果看不到书签栏，按 <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>B</kbd>。Mac 用 <kbd>⌘</kbd> 代替 <kbd>Ctrl</kbd>。</li>
+          <li>把上方红色的「朗读」拖到书签栏。</li>
+          <li>打开想听的网页，点击书签栏里的「朗读」。</li>
+        </ol>
+      </article>
+      <article class="platform">
+        <h2>安卓 Chrome</h2>
+        <ol>
+          <li>点击上方「复制书签代码」，然后收藏此页并编辑这条书签。</li>
+          <li>把书签名称改成「朗读」，用复制的代码替换网址，再保存。</li>
+          <li>打开想听的网页，在地址栏输入「朗读」，选择带书签图标的结果。</li>
+        </ol>
+      </article>
+    </section>
+    <section class="listening">
+      <h2>网页版朗读</h2>
+      <p>已经安装过旧版「朗读」书签？重新拖入或替换书签网址，即可在其他网站上使用。</p>
+      <p>如果无法使用书签，可以复制要听的网页正文，在<a class="example-link" href="/">墨卷网页版</a>点击「导入」并粘贴，再点「普通话朗读」。</p>
+      <p>点击「暂停」或「停止」控制播放。如果网页提供下一章链接，可以勾选「自动下一章」连续朗读。</p>
+      <p>声音由 Chrome 或设备提供。如果没有声音，请点击「继续朗读」，并确认系统已启用中文普通话语音。</p>
+    </section>
+  </main>
+</body>
+</html>

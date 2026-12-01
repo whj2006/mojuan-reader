@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "墨卷 · 笔趣阁朗读",
+  "description": "在当前笔趣阁章节开启阅读模式，并用普通话朗读正文。",
+  "version": "1.0.0",
+  "minimum_chrome_version": "105",
+  "permissions": ["activeTab", "scripting"],
+  "background": { "service_worker": "action.js" },
+  "action": {
+    "default_title": "墨卷 · 开始朗读",
+    "default_icon": { "32": "icon32.png" }
+  },
+  "icons": { "32": "icon32.png", "128": "icon128.png" }
+}
