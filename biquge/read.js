@@ -1,4 +1,5 @@
 (() => {
+  /*__MOJUAN_SPEECH_LANGUAGE__*/
   const hostId = "mojuan-biquge-reader";
   const initialURL = location.href;
   function pageURL(href, base = initialURL) {
@@ -142,6 +143,7 @@
         <span class="brand"><span class="seal">墨</span> 墨卷</span>
         <button id="play" class="primary" type="button">朗读</button>
         <button id="stop" type="button" disabled>停止</button>
+        <select id="language" aria-label="朗读语言" title="朗读语言"></select>
         <select id="rate" aria-label="朗读语速" title="朗读语速">
           <option value="1">1 倍速</option>
           <option value="1.25">1.25 倍速</option>
@@ -182,6 +184,8 @@
   }
   const autoplay = el("auto");
   const rate = el("rate");
+  const language = el("language");
+  configureSpeechLanguage(language, getPreference("language"), value => setPreference("language", value));
   autoplay.checked = getPreference("auto") === "true";
   const savedRate = getPreference("rate");
   if (Array.from(rate.options).some(option => option.value === savedRate)) rate.value = savedRate;
@@ -272,14 +276,6 @@
     });
   }
 
-  function selectVoice() {
-    const voices = synth.getVoices();
-    const isMandarin = voice => /^(?:cmn(?:-|$)|zh(?:-(?:CN|TW|SG|Hans|Hant))(?:-|$))/i.test(voice.lang.replaceAll("_", "-")) &&
-      !/cantonese|粤语|粵語/i.test(voice.name);
-    const mandarin = voices.filter(isMandarin);
-    return mandarin.find(voice => /^(?:zh[-_]CN|cmn[-_]CN)\b/i.test(voice.lang)) ?? mandarin[0];
-  }
-
   function speakPart() {
     const part = queue[offset];
     if (!part) {
@@ -294,9 +290,7 @@
     const currentToken = token;
     const current = new SpeechSynthesisUtterance(part.text);
     utterance = current;
-    const voice = selectVoice();
-    current.lang = voice?.lang || "zh-CN";
-    if (voice) current.voice = voice;
+    applySpeechLanguage(current, synth, language.value);
     current.rate = Number(rate.value);
     highlight(part.paragraph, true);
     current.onend = () => {
@@ -310,7 +304,7 @@
       speechState("paused");
       status(event.error === "not-allowed"
         ? "请点击“继续朗读”以启用声音。"
-        : "无法播放普通话。请检查设备是否已启用中文普通话语音，再试一次。");
+        : "无法播放。请检查设备是否已启用所选语言的语音，再试一次。");
     };
     synth.speak(current);
   }

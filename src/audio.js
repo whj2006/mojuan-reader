@@ -1,4 +1,6 @@
-export function narration({ play, stop, rate, autoplay, status, onNext, body }) {
+import { applySpeechLanguage } from "./speech-language.js";
+
+export function narration({ play, stop, rate, language, autoplay, status, onNext, body }) {
   const synth = globalThis.speechSynthesis;
   const Utterance = globalThis.SpeechSynthesisUtterance;
   let mode = "idle";
@@ -14,7 +16,7 @@ export function narration({ play, stop, rate, autoplay, status, onNext, body }) 
 
   function showMode(value) {
     mode = value;
-    play.textContent = value === "playing" ? "暂停" : value === "paused" ? "继续朗读" : "普通话朗读";
+    play.textContent = value === "playing" ? "暂停" : value === "paused" ? "继续朗读" : "开始朗读";
     stop.disabled = value === "idle";
   }
 
@@ -47,12 +49,8 @@ export function narration({ play, stop, rate, autoplay, status, onNext, body }) 
     }
     const job = new Utterance(text);
     current = job;
-    const voices = synth.getVoices();
-    const voice = voices.find(item => /^(?:zh[-_]CN|cmn[-_]CN)\b/i.test(item.lang)) ??
-      voices.find(item => /^(?:cmn\b|zh[-_](?:TW|SG|Hans|Hant)\b)/i.test(item.lang) && !/cantonese|粤语|粵語/i.test(item.name));
-    job.lang = voice?.lang || "zh-CN";
+    applySpeechLanguage(job, synth, language.value);
     job.rate = Number(rate.value);
-    if (voice) job.voice = voice;
     job.onend = () => {
       if (current !== job) return;
       current = null;
@@ -63,7 +61,7 @@ export function narration({ play, stop, rate, autoplay, status, onNext, body }) 
       if (current !== job) return;
       current = null;
       showMode("paused");
-      message(event.error === "not-allowed" ? "请点击「继续朗读」启用声音。" : "无法播放，请检查设备是否启用了普通话语音。");
+      message(event.error === "not-allowed" ? "请点击「继续朗读」启用声音。" : "无法播放，请检查设备是否启用了所选语言的语音。");
     };
     synth.speak(job);
   }

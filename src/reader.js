@@ -1,5 +1,6 @@
 import { parseChapter, readURL } from "./extract.js";
 import { narration } from "./audio.js";
+import { configureSpeechLanguage } from "./speech-language.js";
 
 const byId = id => document.getElementById(id);
 const exampleURL = "https://www.biquge.tw/book/876254/78701117.html";
@@ -29,10 +30,16 @@ webRate.addEventListener("change", () => {
   state.settings.rate = webRate.value;
   save();
 });
+const webLanguage = byId("web-language");
+configureSpeechLanguage(webLanguage, state.settings.language, value => {
+  state.settings.language = value;
+  save();
+});
 const audio = narration({
   play: byId("web-play"),
   stop: byId("web-stop"),
   rate: webRate,
+  language: webLanguage,
   autoplay: byId("web-auto"),
   status: byId("web-audio-status"),
   body: byId("chapter-text"),

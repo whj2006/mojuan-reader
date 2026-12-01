@@ -9,6 +9,7 @@ const files = [
   ["style.css", "text/css; charset=utf-8"],
   ["reader.js", "text/javascript; charset=utf-8"],
   ["audio.js", "text/javascript; charset=utf-8"],
+  ["speech-language.js", "text/javascript; charset=utf-8"],
   ["extract.js", "text/javascript; charset=utf-8"],
   ["mark.svg", "image/svg+xml"],
   ["cover.webp", "image/webp", true],
@@ -24,7 +25,9 @@ const assets = Object.fromEntries(await Promise.all(files.map(async ([name, mime
 const dir = new URL("./biquge/", import.meta.url);
 const js = await readFile(new URL("read.js", dir), "utf8");
 const css = await readFile(new URL("read.css", dir), "utf8");
-const reader = js.replace('"__MOJUAN_STYLES__"', () => JSON.stringify(css));
+const speechLanguage = assets["/speech-language.js"][1].replace(/^export /gm, "");
+const reader = js.replace('"__MOJUAN_STYLES__"', () => JSON.stringify(css))
+  .replace("/*__MOJUAN_SPEECH_LANGUAGE__*/", () => speechLanguage);
 const out = new URL("./dist/", import.meta.url);
 await mkdir(new URL("server/", out), { recursive: true });
 
