@@ -55,6 +55,12 @@ Windows 用户可在装有 Node.js 和 `zip` 的 WSL 环境里运行这些命令
 | `build.mjs` | 生成网页服务、书签和扩展压缩包 |
 | `dev.mjs` | 本地开发服务 |
 
+## AI 开发说明
+
+墨卷由项目作者提出需求并试用反馈，主要代码、界面和文档由 OpenAI Codex 协助编写。项目使用浏览器或设备提供的语音合成来朗读正文。
+
+如果遇到网页识别、换章或朗读问题，欢迎在 [Issues](https://github.com/whj2006/mojuan-reader/issues) 提供网页链接、浏览器版本和复现步骤。
+
 ## 许可证
 
 本项目采用 [GNU General Public License v3.0](LICENSE)。
